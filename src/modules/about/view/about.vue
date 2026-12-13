@@ -37,13 +37,13 @@ const illustrationUrl = '/assets/images/kipli porto (7).jpg'
               happens but the feeling behind it.
             </p>
           </div>
+
+          <!-- Ilustrasi karakter line-art di kanan bawah -->
+          <div class="illustration-wrap" aria-hidden="true">
+            <img :src="illustrationUrl" alt="" class="illustration-img" />
+          </div>
         </section>
       </main>
-    </div>
-
-    <!-- Ilustrasi karakter line-art di kanan bawah -->
-    <div class="illustration-wrap" aria-hidden="true">
-      <img :src="illustrationUrl" alt="" class="illustration-img" />
     </div>
   </div>
 </template>
@@ -52,8 +52,9 @@ const illustrationUrl = '/assets/images/kipli porto (7).jpg'
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap');
 
 .about-page {
-  position: relative;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: #ffffff;
   color: #141414;
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -61,18 +62,22 @@ const illustrationUrl = '/assets/images/kipli porto (7).jpg'
 }
 
 .container {
-  padding: 10px 50px 80px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 50px 0;
 }
 
 .about-content {
-  position: relative;
-  z-index: 1;
-  padding-top: 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 28px;
 }
 
 .page-title {
-  margin: 0 0 clamp(44px, 8vh, 88px);
-  font-size: clamp(1.25rem, 1.8vw, 7.55rem);
+  margin: 0 0 clamp(36px, 6.5vh, 76px);
+  font-size: clamp(1.15rem, 1.6vw, 1.6rem);
   font-weight: 400;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -80,24 +85,25 @@ const illustrationUrl = '/assets/images/kipli porto (7).jpg'
 }
 
 .about-grid {
+  flex: 1;
   display: grid;
-  grid-template-columns: max-content auto minmax(0, 1fr);
-  align-items: stretch;
-  gap: clamp(24px, 3.5vw, 64px);
-  max-width: 1420px;
+  grid-template-columns: max-content auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(18px, 2.2vw, 38px);
 }
 
 .headline-col {
   display: flex;
   align-items: center;
+  padding-top: 6px;
 }
 
 .about-headline {
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2.8rem, 5.4vw, 6rem);
+  font-size: clamp(2.5rem, 5.4vw, 6.2rem);
   font-weight: 400;
-  line-height: 1.06;
+  line-height: 1.07;
   letter-spacing: -0.01em;
   color: #0b0b0b;
   white-space: nowrap;
@@ -109,35 +115,37 @@ const illustrationUrl = '/assets/images/kipli porto (7).jpg'
 
 .divider {
   width: 2px;
-  min-height: 280px;
+  height: clamp(210px, 21vw, 310px);
+  margin-top: 4px;
   background-color: #1e1e1e;
 }
 
 .bio-col {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 28px;
-  padding-right: clamp(0px, 8vw, 140px);
+  justify-content: flex-start;
+  gap: clamp(18px, 2vw, 30px);
+  padding-top: 10px;
 }
 
 .bio-paragraph {
   margin: 0;
-  font-size: 25px;
+  font-size: clamp(0.95rem, 1.38vw, 1.55rem);
   font-weight: 400;
   line-height: 1.52;
   color: #1a1a1a;
+  white-space: nowrap;
 }
 
 .illustration-wrap {
-  position: absolute;
-  right: -60px;
-  bottom: 0;
-  width: 450px;
+  align-self: end;
+  justify-self: end;
+  width: 400px;
+  margin-top: clamp(48px, 10vh, 140px);
+  margin-right: clamp(-95px, -4.5vw, -50px);
   pointer-events: none;
 }
 
-.illustration-svg,
 .illustration-img {
   display: block;
   width: 100%;
@@ -145,25 +153,19 @@ const illustrationUrl = '/assets/images/kipli porto (7).jpg'
   mix-blend-mode: multiply;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1180px) {
   .about-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: max-content auto minmax(0, 1fr);
+    gap: clamp(18px, 2.8vw, 36px);
   }
 
   .about-headline {
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  }
+
+  .bio-paragraph {
+    font-size: clamp(0.95rem, 1.5vw, 1.25rem);
     white-space: normal;
-  }
-
-  .divider {
-    width: 120px;
-    height: 2px;
-    min-height: 0;
-  }
-
-  .bio-col {
-    padding-right: 0;
-    max-width: 560px;
   }
 
   .desktop-br {
@@ -171,15 +173,51 @@ const illustrationUrl = '/assets/images/kipli porto (7).jpg'
   }
 
   .illustration-wrap {
-    position: static;
-    margin: 24px 0 0 auto;
-    padding-right: 24px;
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: clamp(240px, 34vw, 360px);
+    margin-top: 16px;
+    margin-right: -40px;
+  }
+}
+
+@media (max-width: 820px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .headline-col,
+  .bio-col {
+    padding-top: 0;
+  }
+
+  .about-headline {
+    white-space: normal;
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+  }
+
+  .divider {
+    width: 120px;
+    height: 2px;
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .bio-col {
+    max-width: 560px;
+  }
+
+  .illustration-wrap {
+    width: clamp(200px, 55vw, 300px);
+    margin-top: 8px;
+    margin-right: -24px;
   }
 }
 
 @media (max-width: 720px) {
   .container {
-    padding: 10px 24px 48px;
+    padding: 10px 24px 0;
   }
 }
 </style>
