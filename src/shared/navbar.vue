@@ -159,11 +159,25 @@ const navigateTo = (item) => {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+    padding: 20px 0 14px;
+    border-bottom-width: 1.5px;
+  }
+
+  .navbar.no-brand {
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px 14px;
   }
 
   .nav-links {
     flex-wrap: wrap;
-    gap: 16px 24px;
+    justify-content: center;
+    gap: 12px clamp(14px, 5vw, 28px);
+  }
+
+  .nav-link {
+    font-size: clamp(0.8rem, 3.6vw, 0.95rem);
+    text-decoration-thickness: 1.5px;
   }
 
   .brand-avatar {
