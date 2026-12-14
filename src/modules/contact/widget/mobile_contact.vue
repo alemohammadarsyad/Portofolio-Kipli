@@ -199,7 +199,7 @@ const { illustrationUrl, contacts } = useContactController()
 .illustration-wrap {
   justify-self: end;
   align-self: end;
-  width: clamp(520px, 62vw, 700px);
+  width: clamp(450px, 62vw, 650px);
   margin-top: -24px;
   margin-right: -150px;
   margin-bottom: -12px;
