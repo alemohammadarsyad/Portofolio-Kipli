@@ -41,7 +41,7 @@ const { works } = useWorksController()
 .mobile-works {
   min-height: 100dvh;
   background-color: #000000;
-  color: #000000;
+  color: #ffffff;
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
